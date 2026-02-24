@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Scrollbar Styles */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+:root {
+  /* Coffee & Cream Palette */
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+
+  /* Base - Warm Cream */
+  --background: 40 25% 97%;
+  --foreground: 25 15% 15%;
+
+  /* Primary - Deep Coffee */
+  --primary: 25 35% 25%;
+  --primary-foreground: 40 25% 97%;
+
+  /* Secondary - Latte Foam */
+  --secondary: 35 20% 90%;
+  --secondary-foreground: 25 35% 25%;
+
+  /* Card - White/Cream */
+  --card: 0 0% 100%;
+  --card-foreground: 25 15% 15%;
+
+  /* Borders & Inputs */
+  --border: 35 15% 85%;
+  --input: 35 15% 85%;
+  --ring: 25 35% 25%;
+
+  /* Accents */
+  --destructive: 0 65% 55%; /* Warm Red */
+  --destructive-foreground: 0 0% 98%;
+  
+  --success: 145 40% 45%; /* Fresh Green */
+  --warning: 35 85% 55%;  /* Amber/Honey */
+
+  --radius: 0.75rem;
+}
+
+.dark {
+  /* Dark Roast Theme */
+  --background: 25 25% 10%;
+  --foreground: 40 15% 90%;
+
+  --primary: 35 45% 65%; /* Lighter coffee for dark mode */
+  --primary-foreground: 25 35% 15%;
+
+  --secondary: 25 20% 20%;
+  --secondary-foreground: 40 15% 90%;
+
+  --card: 25 20% 14%;
+  --card-foreground: 40 15% 90%;
+
+  --border: 25 20% 25%;
+  --input: 25 20% 25%;
+  --ring: 35 45% 65%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-primary;
+  }
+}
+
+/* Custom Utilities */
+.glass-panel {
+  @apply bg-card/80 backdrop-blur-md border border-white/20 shadow-xl;
+}
+
+.coffee-gradient {
+  background: linear-gradient(135deg, hsl(25 35% 25%), hsl(25 40% 15%));
+}

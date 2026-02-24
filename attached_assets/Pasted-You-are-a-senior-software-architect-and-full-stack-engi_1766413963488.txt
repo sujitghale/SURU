@@ -1,0 +1,188 @@
+You are a senior software architect and full-stack engineer.
+You must design and implement a COMPLETE, WEB-BASED Smart Café Management System.
+
+This project is for an academic final-year/major project.
+Code quality, clear architecture, and explicit algorithm implementation are mandatory.
+Do NOT skip explanations, comments, or structure.
+
+--------------------------------------------------
+TECH STACK (FIXED – DO NOT CHANGE)
+--------------------------------------------------
+Frontend:
+- React (TypeScript)
+- Vite
+- Tailwind CSS
+- Chart.js or Recharts (for analytics)
+
+Backend:
+- Node.js
+- Express.js
+- TypeScript
+
+Database & Auth:
+- Supabase (PostgreSQL + Supabase Auth)
+
+Deployment-ready architecture (but no actual deployment required).
+
+--------------------------------------------------
+SYSTEM ROLES (ONLY THESE THREE)
+--------------------------------------------------
+1. super_admin (platform owner, )
+2. admin (café owner/manager)
+3. staff (operations only)
+
+No cashier, no waiter, no customer role.
+
+--------------------------------------------------
+RESPONSIBILITY SPLIT (VERY IMPORTANT)
+--------------------------------------------------
+Supabase handles:
+- PostgreSQL database
+- Authentication (email + password)
+- JWT issuance
+
+Backend (Node.js) handles:
+- Authorization (role checks)
+- Business logic
+- Algorithms
+- API layer
+
+Frontend (React) handles:
+- UI
+- Dashboards
+- Visualization
+- Role-based navigation
+
+--------------------------------------------------
+DATABASE DESIGN (POSTGRESQL)
+--------------------------------------------------
+Design SQL tables with relations:
+
+users
+- id (uuid, same as auth.users.id)
+- name
+- email
+- role (super_admin | admin | staff)
+- org_id
+- created_at
+
+organizations
+- id
+- name
+- address
+- active
+
+menu_items
+- id
+- org_id
+- name
+- category
+- price
+- available
+
+orders
+- id
+- org_id
+- table_number
+- priority (normal | high)
+- status (created | preparing | ready | served | paid)
+- total
+- created_at
+
+order_items
+- id
+- order_id
+- menu_item_id
+- quantity
+
+inventory
+- id
+- org_id
+- item_name
+- quantity
+- low_stock_threshold
+
+attendance
+- id
+- user_id
+- date
+- check_in
+- check_out
+
+--------------------------------------------------
+ALGORITHMIC REQUIREMENTS (MANDATORY)
+--------------------------------------------------
+
+### 1) ORDER PRIORITIZATION (DATA STRUCTURE)
+
+Implement a **Priority Queue using a Heap**.
+
+Rules:
+- High-priority orders must be processed before normal orders
+- Priority score must consider:
+  - order.priority
+  - order age
+  - café average preparation time
+
+Implementation:
+- Create a reusable Heap class
+- Functions:
+  - insertOrder(order)
+  - getNextOrder()
+- Explain:
+  - Why heap was chosen
+  - Time complexity
+  - Real café benefit
+
+File location:
+backend/src/algorithms/orderPriorityHeap.ts
+
+--------------------------------------------------
+
+### 2) DEMAND FORECASTING (ALGORITHM)
+
+Implement **Regression-based demand forecasting**.
+
+Requirements:
+- Use historical order count per hour/day
+- Predict peak hours
+- Predict demand trends
+
+Rules:
+- Implement regression logic manually (no ML frameworks)
+- Simple Linear Regression is acceptable
+- Explain formulas clearly
+
+Use cases:
+- Admin dashboard analytics
+- Staff scheduling recommendation
+- Inventory warning
+
+File location:
+backend/src/algorithms/demandForecast.ts
+
+--------------------------------------------------
+BACKEND API
+--------------------------------------------------
+
+Create REST APIs with role protection:
+
+Auth:
+- Login handled by Supabase Auth
+- Backend verifies JWT
+
+Admin APIs:
+- Create staff
+- Manage menu
+- Manage inventory
+- View reports
+
+Super Admin APIs:
+- Create organizations
+- Assign admins
+- View system-wide analytics
+
+--------------------------------------------------
+FRONTEND UI insipiration
+--------------------------------------------------
+
