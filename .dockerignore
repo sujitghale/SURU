@@ -1,0 +1,23 @@
+# Dependencies
+node_modules
+npm-debug.log*
+yarn.lock
+
+# local build artifacts (cause i am gonna build inside the container dumb ass)
+dist
+build
+.vite
+coverage
+
+# Environments and secrects
+.env 
+.env.*
+.example.env
+
+# Git configuration
+.git
+.gitignore
+
+# logs (cause we don't need it bull ass)
+logs
+*.logs

@@ -1,0 +1,14 @@
+version: '3.9'
+
+services:
+  suru:
+    build: .
+    container_name: suru-cafe-management
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./.env
+    environment:
+       NODE_ENV: production
+    restart: unless-stopped
+    
