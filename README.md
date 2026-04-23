@@ -1,34 +1,38 @@
-# Smart Café Management System
+**Suru-Suru: Smart Café Management System ☕**
 
-A complete web-based café management system built for academic final-year/major project. Features intelligent order prioritization, demand forecasting, and comprehensive role-based management.
+Suru-Suru is a modern, role-based café management system designed to streamline daily operations and improve efficiency across all levels of a café business. The platform provides tailored dashboards and controls for three distinct user roles—**Admin**, **Café Owners**, and **Staff**—ensuring that each user has access to the tools and insights relevant to their responsibilities.
 
-## 🚀 Tech Stack
+### 🔑 Key Features
 
-### Frontend
-- **React** (TypeScript)
-- **Vite**
-- **Tailwind CSS**
-- **Recharts** (for analytics)
-- **Wouter** (routing)
-- **React Query** (data fetching)
+* **Role-Based Access Control (RBAC):**
+  Secure and structured access for Admins, Owners, and Staff with dedicated dashboards.
 
-### Backend
-- **Node.js**
-- **Express.js**
-- **TypeScript**
+* **Admin Dashboard:**
+  Full system control including user management, system monitoring, and overall configuration.
 
-### Database & Auth
-- **Supabase** (PostgreSQL + Supabase Auth)
-- **Drizzle ORM**
+* **Café Owner Dashboard:**
+  Business-focused insights such as sales tracking, inventory overview, and performance analytics.
 
-## 📋 Prerequisites
+* **Staff Dashboard:**
+  Simplified interface for daily operations like order handling and customer service.
 
-- Node.js 18+ and npm
-- Supabase account and project
-- PostgreSQL database (via Supabase)
+* **Efficient Workflow Management:**
+  Designed to reduce manual effort and improve coordination between different roles.
 
-## Install tion and runing guide
+### 🐳 Dockerized Deployment
 
+This project has been fully containerized using Docker for easy setup and consistent deployment across environments.
+
+You can pull and run the application using:
+
+```
 docker pull sujitghale/suru-suru:1.0
+```
 
-docker start sujitghale/suru-suru:1.0
+### 🚀 Getting Started
+
+After pulling the image, run the container and access the application via your browser. Configuration can be customized using environment variables depending on your setup.
+
+---
+
+Suru-Suru aims to simplify café operations with a scalable and user-friendly system that brings clarity, control, and efficiency to your business.
